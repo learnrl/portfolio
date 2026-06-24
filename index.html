@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Senior Software Engineer — Freelance Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Fraunces:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --ink: #1a1a18;
+    --ink-mid: #4a4a46;
+    --ink-light: #888780;
+    --surface: #faf9f6;
+    --surface-alt: #f0ede6;
+    --accent: #185FA5;
+    --accent-light: #E6F1FB;
+    --teal: #0F6E56;
+    --teal-light: #E1F5EE;
+    --rule: rgba(26,26,24,0.1);
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', sans-serif; background: var(--surface); color: var(--ink); font-size: 16px; line-height: 1.7; -webkit-font-smoothing: antialiased; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  nav { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 0.5px solid var(--rule); padding: 0 2rem; display: flex; align-items: center; justify-content: space-between; height: 56px; }
+  .nav-name { font-family: 'Fraunces', serif; font-weight: 400; font-size: 17px; letter-spacing: -0.01em; color: var(--ink); }
+  .nav-links { display: flex; gap: 2rem; align-items: center; }
+  .nav-links a { font-size: 14px; color: var(--ink-mid); }
+  .nav-links a:hover { color: var(--ink); text-decoration: none; }
+  .nav-cta { font-size: 13px; font-weight: 500; background: var(--ink); color: var(--surface) !important; padding: 7px 18px; border-radius: 100px; }
+  .nav-cta:hover { opacity: 0.85; text-decoration: none !important; }
+
+  .container { max-width: 780px; margin: 0 auto; padding: 0 2rem; }
+  section { padding: 4rem 0; border-bottom: 0.5px solid var(--rule); }
+  .section-label { font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-light); margin-bottom: 2rem; }
+
+  .hero { padding: 5rem 0 4rem; }
+  .availability { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; color: var(--teal); font-weight: 500; margin-bottom: 1.5rem; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--teal); animation: pulse 2s ease-in-out infinite; }
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+  .hero-eyebrow { font-size: 13px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--teal); margin-bottom: 1.25rem; display: flex; align-items: center; gap: 8px; }
+  .hero-eyebrow::before { content: ''; display: inline-block; width: 24px; height: 1.5px; background: var(--teal); }
+  .hero h1 { font-family: 'Fraunces', serif; font-weight: 300; font-size: clamp(2rem, 5vw, 3rem); line-height: 1.15; letter-spacing: -0.02em; color: var(--ink); margin-bottom: 1.5rem; max-width: 660px; }
+  .hero h1 em { font-style: italic; color: var(--ink-mid); }
+  .hero-sub { font-size: 17px; color: var(--ink-mid); max-width: 560px; line-height: 1.65; margin-bottom: 1.25rem; }
+  .hero-companies { font-size: 13px; color: var(--ink-light); margin-bottom: 2.5rem; }
+  .hero-companies strong { color: var(--ink-mid); font-weight: 500; }
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; }
+  .btn-primary { display: inline-block; background: var(--ink); color: var(--surface); font-size: 14px; font-weight: 500; padding: 11px 24px; border-radius: 100px; transition: opacity 0.15s; }
+  .btn-primary:hover { opacity: 0.82; text-decoration: none; }
+  .btn-secondary { display: inline-block; font-size: 14px; font-weight: 500; color: var(--ink-mid); padding: 11px 0; border-bottom: 1px solid var(--rule); }
+  .btn-secondary:hover { color: var(--ink); text-decoration: none; border-color: var(--ink-mid); }
+
+  .services-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5px; background: var(--rule); border: 0.5px solid var(--rule); border-radius: 12px; overflow: hidden; }
+  .service-card { background: var(--surface); padding: 1.75rem; }
+  .service-icon { font-size: 22px; margin-bottom: 1rem; }
+  .service-card h3 { font-family: 'Fraunces', serif; font-weight: 400; font-size: 1.1rem; margin-bottom: 0.5rem; }
+  .service-card p { font-size: 14px; color: var(--ink-mid); line-height: 1.6; }
+
+  .case-study { background: var(--surface-alt); border-radius: 12px; padding: 2.5rem; position: relative; overflow: hidden; margin-bottom: 1.5rem; }
+  .case-study::before { content: ''; position: absolute; top: 0; left: 0; width: 3px; height: 100%; background: var(--accent); }
+  .case-tag { display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); background: var(--accent-light); padding: 3px 10px; border-radius: 100px; margin-bottom: 1rem; }
+  .case-teal { color: var(--teal) !important; background: var(--teal-light) !important; }
+  .case-study h3 { font-family: 'Fraunces', serif; font-weight: 400; font-size: 1.35rem; letter-spacing: -0.01em; margin-bottom: 0.75rem; }
+  .case-study p { font-size: 15px; color: var(--ink-mid); margin-bottom: 1.5rem; max-width: 580px; }
+  .stack-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 1.5rem; }
+  .pill { font-size: 12px; font-weight: 500; background: white; border: 0.5px solid var(--rule); color: var(--ink-mid); padding: 4px 12px; border-radius: 100px; }
+  .case-link { font-size: 14px; font-weight: 500; color: var(--accent); display: inline-flex; align-items: center; gap: 5px; }
+  .case-link:hover { text-decoration: underline; }
+
+  .companies-list { display: flex; flex-direction: column; }
+  .company-row { display: flex; align-items: baseline; justify-content: space-between; padding: 1.1rem 0; border-bottom: 0.5px solid var(--rule); gap: 1rem; }
+  .company-row:first-child { border-top: 0.5px solid var(--rule); }
+  .company-name { font-size: 15px; font-weight: 500; min-width: 120px; }
+  .company-role { font-size: 14px; color: var(--ink-mid); flex: 1; padding: 0 1.5rem; }
+  .company-year { font-size: 13px; color: var(--ink-light); white-space: nowrap; flex-shrink: 0; }
+
+  .stack-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1.5rem; }
+  .stack-group h4 { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-light); margin-bottom: 0.6rem; }
+  .stack-group ul { list-style: none; }
+  .stack-group li { font-size: 14px; color: var(--ink-mid); padding: 2px 0; }
+
+  /* CONTACT FORM */
+  .contact-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+  .contact-intro h2 { font-family: 'Fraunces', serif; font-weight: 300; font-size: 1.75rem; letter-spacing: -0.02em; margin-bottom: 0.75rem; }
+  .contact-intro p { font-size: 15px; color: var(--ink-mid); line-height: 1.65; }
+  .contact-detail { margin-top: 1.5rem; font-size: 13px; color: var(--ink-light); }
+  .contact-detail strong { color: var(--ink-mid); font-weight: 500; display: block; margin-bottom: 2px; }
+
+  .form-group { margin-bottom: 1rem; }
+  .form-group label { display: block; font-size: 12px; font-weight: 500; letter-spacing: 0.04em; color: var(--ink-mid); margin-bottom: 6px; text-transform: uppercase; }
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    width: 100%;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    color: var(--ink);
+    background: white;
+    border: 0.5px solid var(--rule);
+    border-radius: 8px;
+    padding: 10px 14px;
+    outline: none;
+    transition: border-color 0.15s;
+    appearance: none;
+  }
+  .form-group input:focus,
+  .form-group textarea:focus,
+  .form-group select:focus { border-color: var(--accent); }
+  .form-group textarea { resize: vertical; min-height: 100px; line-height: 1.6; }
+  .form-submit { width: 100%; background: var(--ink); color: var(--surface); font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 500; padding: 12px; border: none; border-radius: 100px; cursor: pointer; transition: opacity 0.15s; margin-top: 0.5rem; }
+  .form-submit:hover { opacity: 0.82; }
+  .form-submit:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  .form-success { display: none; text-align: center; padding: 2rem; background: var(--teal-light); border-radius: 12px; }
+  .form-success h3 { font-family: 'Fraunces', serif; font-weight: 400; font-size: 1.25rem; color: var(--teal); margin-bottom: 0.5rem; }
+  .form-success p { font-size: 14px; color: var(--ink-mid); }
+
+  footer { padding: 2rem 0; display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--ink-light); flex-wrap: wrap; gap: 1rem; }
+
+  @media (max-width: 600px) {
+    .services-grid { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    .company-role { display: none; }
+    .contact-wrap { grid-template-columns: 1fr; gap: 2rem; }
+    nav { padding: 0 1.25rem; }
+    .container { padding: 0 1.25rem; }
+    .case-study { padding: 1.75rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-name">Senior Engineer</span>
+  <div class="nav-links">
+    <a href="#work">Work</a>
+    <a href="#experience">Experience</a>
+    <a href="#stack">Stack</a>
+    <a href="#contact" class="nav-cta">Get in touch</a>
+  </div>
+</nav>
+
+<div class="container">
+
+  <section class="hero" style="border-bottom: none; padding-bottom: 3rem;">
+    <div class="availability"><span class="dot"></span> Available for freelance projects</div>
+    <div class="hero-eyebrow">Senior Software Engineer · 13+ years</div>
+    <h1>AI systems, cloud backends, <em>and products that scale.</em></h1>
+    <p class="hero-sub">I build production-grade backend systems, AI-powered workflows, and full-stack products end to end. From MVP to enterprise scale — Python, cloud infrastructure, and LLM integration.</p>
+    <p class="hero-companies">Previously: <strong>Microsoft</strong> · <strong>Alation</strong> · <strong>Mobials</strong> · <strong>Flex AI</strong> · <strong>Autonomous Solutions</strong></p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">Start a conversation</a>
+      <a href="#work" class="btn-secondary">See my work →</a>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="section-label">What I build</div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">🧠</div>
+        <h3>AI integration</h3>
+        <p>LLM-powered features built into real products using Gemini, Vertex AI, and OpenAI — speech evaluation, structured outputs, conversational agents, and personalized recommendations.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🚀</div>
+        <h3>MVP builds</h3>
+        <p>Full-stack products from zero to production. I own architecture, backend, frontend, and deployment — one engineer, whole product, fast.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">☁️</div>
+        <h3>Cloud backends & APIs</h3>
+        <p>Scalable Python services on AWS and GCP — Lambda, Cloud Run, event-driven workflows, REST APIs, authentication, and Terraform-managed infrastructure.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🔁</div>
+        <h3>Data pipelines</h3>
+        <p>End-to-end data workflows using PySpark, AWS Glue, Athena, and Parquet. Reporting systems, data lake architecture, and transformation pipelines at scale.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="section-label">Featured projects</div>
+
+    <div class="case-study">
+      <span class="case-tag">AI · Android · GCP · Live on Play Store</span>
+      <h3>IELTS Speaking AI Coach</h3>
+      <p>IELTS candidates had no way to practice speaking with real, personalised feedback. I designed and built a full AI coaching platform from scratch — live mock tests, real-time speech evaluation via Gemini, mistake summarization, personalized recommendations, and scenario-based AI conversations. Built and deployed solo: Android client, Python backend, and all cloud infrastructure.</p>
+      <div class="stack-pills">
+        <span class="pill">Kotlin (Android)</span>
+        <span class="pill">Python</span>
+        <span class="pill">GCP Cloud Run</span>
+        <span class="pill">Gemini / Vertex AI</span>
+        <span class="pill">Firestore</span>
+        <span class="pill">PostgreSQL</span>
+        <span class="pill">Terraform</span>
+        <span class="pill">Pub/Sub</span>
+      </div>
+      <a href="https://play.google.com/store/apps/details?id=com.simplesteps.ieltsspeakingtestpractice" target="_blank" class="case-link">View on Google Play →</a>
+    </div>
+
+    <div class="case-study">
+      <span class="case-tag case-teal">Data · AWS · Computer Vision</span>
+      <h3>Vehicle image processing & data platform — Mobials</h3>
+      <p>Built event-driven AWS workflows handling thousands of vehicle images daily using Lambda, SQS, S3, and CloudWatch. Developed PySpark/Glue data lake pipelines producing enriched Parquet datasets for inventory search and reporting. Also improved a computer vision cutout system using Mask R-CNN, MMDetection, and OpenCV.</p>
+      <div class="stack-pills">
+        <span class="pill">Python</span>
+        <span class="pill">AWS Lambda / SQS / S3</span>
+        <span class="pill">PySpark / Glue</span>
+        <span class="pill">Athena / Parquet</span>
+        <span class="pill">Mask R-CNN</span>
+        <span class="pill">OpenCV</span>
+      </div>
+    </div>
+
+    <div class="case-study">
+      <span class="case-tag">Telemetry · Scale · Microsoft</span>
+      <h3>Windows telemetry anomaly detection — Microsoft</h3>
+      <p>Built anomaly detection services and distributed batch processing workflows for Windows telemetry handling up to 10 million events per second (~40 TB/hour). Developed C# processors on Microsoft's Cosmos big data platform and a low-latency .NET metadata service backed by DocumentDB with periodic caching.</p>
+      <div class="stack-pills">
+        <span class="pill">C# / .NET</span>
+        <span class="pill">SCOPE / Cosmos</span>
+        <span class="pill">DocumentDB</span>
+        <span class="pill">SQL Server</span>
+        <span class="pill">Distributed systems</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="section-label">Where I've worked</div>
+    <div class="companies-list">
+      <div class="company-row">
+        <span class="company-name">SimpleSteps</span>
+        <span class="company-role">Founder & Senior Engineer — AI education platform, GCP, Android</span>
+        <span class="company-year">2024 – present</span>
+      </div>
+      <div class="company-row">
+        <span class="company-name">Mobials</span>
+        <span class="company-role">Senior Software Engineer — AWS data pipelines, computer vision</span>
+        <span class="company-year">2021 – 2024</span>
+      </div>
+      <div class="company-row">
+        <span class="company-name">Flex AI</span>
+        <span class="company-role">Backend Lead — serverless AWS, mobile platform architecture</span>
+        <span class="company-year">2018 – 2020</span>
+      </div>
+      <div class="company-row">
+        <span class="company-name">Alation</span>
+        <span class="company-role">Software Engineer — enterprise data catalog, Python, Django</span>
+        <span class="company-year">2017 – 2018</span>
+      </div>
+      <div class="company-row">
+        <span class="company-name">Microsoft</span>
+        <span class="company-role">Software Engineer — telemetry at scale, anomaly detection, C#/.NET</span>
+        <span class="company-year">2015 – 2017</span>
+      </div>
+      <div class="company-row">
+        <span class="company-name">Autonomous Solutions</span>
+        <span class="company-role">Software Engineer — autonomous vehicle command & control, C#/.NET</span>
+        <span class="company-year">2012 – 2015</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="stack">
+    <div class="section-label">Tech stack</div>
+    <div class="stack-grid">
+      <div class="stack-group">
+        <h4>Languages</h4>
+        <ul>
+          <li>Python</li>
+          <li>C# / .NET</li>
+          <li>JavaScript</li>
+          <li>Kotlin (Android)</li>
+          <li>Java, PHP, SQL</li>
+        </ul>
+      </div>
+      <div class="stack-group">
+        <h4>Cloud — AWS</h4>
+        <ul>
+          <li>Lambda, API Gateway</li>
+          <li>SQS, S3, DynamoDB</li>
+          <li>Glue, Athena</li>
+          <li>CloudWatch, Step Functions</li>
+          <li>Terraform</li>
+        </ul>
+      </div>
+      <div class="stack-group">
+        <h4>Cloud — GCP</h4>
+        <ul>
+          <li>Cloud Run, Cloud Functions</li>
+          <li>Pub/Sub, Firestore</li>
+          <li>Cloud Storage</li>
+          <li>Vertex AI</li>
+          <li>Terraform</li>
+        </ul>
+      </div>
+      <div class="stack-group">
+        <h4>AI / Data</h4>
+        <ul>
+          <li>Gemini, OpenAI / LLMs</li>
+          <li>Vertex AI, prompt engineering</li>
+          <li>PySpark, Pandas, NumPy</li>
+          <li>PostgreSQL, Redis, Elasticsearch</li>
+          <li>OpenCV, Mask R-CNN</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" style="border-bottom: none; padding-bottom: 3rem;">
+    <div class="contact-wrap">
+      <div class="contact-intro">
+        <div class="section-label">Get in touch</div>
+        <h2>Let's build something.</h2>
+        <p>Looking for a senior engineer to own your MVP, build your AI integration, or architect your cloud backend? I'm currently taking on new projects.</p>
+        <div class="contact-detail">
+          <strong>Response time</strong>
+          Usually within 24 hours
+        </div>
+        <div class="contact-detail" style="margin-top: 1rem;">
+          <strong>Based in</strong>
+          Canada · Available worldwide
+        </div>
+        <div class="contact-detail" style="margin-top: 1rem;">
+          <strong>Open to</strong>
+          MVP builds · AI integration · Cloud architecture · Contract & freelance
+        </div>
+      </div>
+
+      <div>
+        <div id="contact-form">
+          <div class="form-group">
+            <label>Your name</label>
+            <input type="text" id="f-name" placeholder="Jane Smith" />
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" id="f-email" placeholder="jane@company.com" />
+          </div>
+          <div class="form-group">
+            <label>Project type</label>
+            <select id="f-type">
+              <option value="">Select one…</option>
+              <option>MVP build</option>
+              <option>AI integration</option>
+              <option>Cloud backend / API</option>
+              <option>Data pipeline</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Message</label>
+            <textarea id="f-message" placeholder="Tell me about your project…"></textarea>
+          </div>
+          <button class="form-submit" id="f-submit" onclick="submitForm()">Send message</button>
+        </div>
+
+        <div class="form-success" id="form-success">
+          <h3>Message sent!</h3>
+          <p>Thanks for reaching out. I'll get back to you within 24 hours.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>© 2026 Senior Engineer Portfolio</span>
+    <span>Canada · Available worldwide</span>
+  </footer>
+
+</div>
+
+<script>
+async function submitForm() {
+  const name = document.getElementById('f-name').value.trim();
+  const email = document.getElementById('f-email').value.trim();
+  const type = document.getElementById('f-type').value;
+  const message = document.getElementById('f-message').value.trim();
+
+  if (!name || !email || !message) {
+    alert('Please fill in your name, email, and message.');
+    return;
+  }
+
+  const btn = document.getElementById('f-submit');
+  btn.disabled = true;
+  btn.textContent = 'Sending…';
+
+  try {
+    const res = await fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        access_key: '3f1c0fb5-4ab7-4f7c-b188-6cd6eeb3c8d3',
+        name,
+        email,
+        subject: 'New freelance enquiry: ' + (type || 'General'),
+        message: (type ? 'Project type: ' + type + '\n\n' : '') + message,
+      })
+    });
+
+    const data = await res.json();
+    if (data.success) {
+      document.getElementById('contact-form').style.display = 'none';
+      document.getElementById('form-success').style.display = 'block';
+    } else {
+      throw new Error('Submission failed');
+    }
+  } catch (e) {
+    alert('Something went wrong. Please try again.');
+    btn.disabled = false;
+    btn.textContent = 'Send message';
+  }
+}
+</script>
+
+</body>
+</html>
